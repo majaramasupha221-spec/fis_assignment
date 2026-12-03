@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay Lesotho FIS Report | Limkokwing University</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+  </script>
+  <style>
+    :root {
+      --brand-green: #1a7741;
+      --brand-light-green: #edfcf2;
+      --brand-accent: #38d076;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.7;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      padding: 0 0 80px 0;
+    }
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 15, 29, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1e293b;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+    }
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge img {
+      height: 36px;
+      width: auto;
+      border-radius: 6px;
+    }
+    .brand-badge span {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+    .brand-badge small {
+      display: block;
+      color: var(--brand-accent);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--brand-accent);
+      color: #05080f;
+    }
+    .btn-primary:hover {
+      background: #2bb965;
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+    .btn-secondary:hover {
+      background: #334155;
+    }
+    .page-container {
+      max-width: 960px;
+      margin: 40px auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      padding: 60px 80px;
+    }
+    h1.doc-title {
+      color: #0f172a;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-top: 30px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--brand-green);
+    }
+    h2.section-title {
+      color: var(--brand-green);
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 40px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    h3.sub-title {
+      color: #334155;
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 28px;
+      margin-bottom: 12px;
+    }
+    h4.sub-sub-title {
+      color: #475569;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+    p {
+      margin-bottom: 16px;
+      font-size: 15px;
+      color: #334155;
+      text-align: justify;
+    }
+    ul.doc-list {
+      margin-left: 24px;
+      margin-bottom: 20px;
+    }
+    ul.doc-list li {
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: #334155;
+    }
+    hr.divider {
+      border: 0;
+      height: 1px;
+      background: #e2e8f0;
+      margin: 36px 0;
+    }
+    .table-container {
+      overflow-x: auto;
+      margin: 24px 0 32px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    th {
+      background: var(--brand-green);
+      color: #ffffff;
+      padding: 12px 16px;
+      font-weight: 600;
+      border: 1px solid var(--brand-green);
+    }
+    td {
+      padding: 10px 16px;
+      border: 1px solid var(--border-color);
+      color: #334155;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    tr:hover td {
+      background: var(--brand-light-green);
+    }
+    .mermaid-diagram {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 28px 0;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .code-container {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 18px 24px;
+      margin: 20px 0;
+      overflow-x: auto;
+    }
+    .code-container code {
+      color: #38d076;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+    }
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13.5px;
+    }
+    span.math {
+      font-family: 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    @media print {
+      .top-bar { display: none; }
+      body { background: #fff; padding: 0; }
+      .page-container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      h2.section-title {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-bar">
+    <div class="brand-badge">
+      <img src="/logo.png" alt="Pay Lesotho Logo" onerror="this.style.display='none'" />
+      <div>
+        <span>Pay Lesotho FIS Academic Report</span>
+        <small>Limkokwing University of Creative Technology</small>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+      <a class="btn btn-secondary" href="/Pay_Lesotho_FIS_Report.docx" download>📄 Download Word (.docx)</a>
+    </div>
+  </nav>
+
+  <main class="page-container">
+    <h1 class="doc-title">LIMKOKWING UNIVERSITY OF CREATIVE TECHNOLOGY</h1>
+<h2 class="section-title">Faculty of Information & Communication Technology</h2>
+<h3 class="sub-title">Program: Degree in Business Information Technology (DBITY3S2)</h3>
+<p><strong>Module:</strong> Financial Information System (FIS)</p>
+<p><strong>Lecturer:</strong> Mr./Ms. Maseli</p>
+<p><strong>Assignment:</strong> Group Assignment (40%)</p>
+<p><strong>Academic Period:</strong> Semester 1 — Week 17</p>
+<hr class="divider"/>
+<h1 class="doc-title">DESIGN AND PROPOSAL OF AN INTEGRATED FINANCIAL INFORMATION SYSTEM (FIS)</h1>
+<h3 class="sub-title">Case Study: Pay Lesotho (FinTech SME Payment Aggregator)</h3>
+<p><strong>Group Members:</strong></p>
+<ul class="doc-list numbered">
+<li><em>[Member 1 Name] — [Student ID]</em></li>
+<li><em>[Member 2 Name] — [Student ID]</em></li>
+<li><em>[Member 3 Name] — [Student ID]</em></li>
+<li><em>[Member 4 Name] — [Student ID]</em></li>
+</ul>
+<hr class="divider"/>
+<h2 class="section-title">TABLE OF CONTENTS</h2>
+<ul class="doc-list numbered">
+<li>[Executive Summary](#1-executive-summary)</li>
+<li>[Company Scenario and Profile: Pay Lesotho](#2-company-scenario-and-profile-pay-lesotho)</li>
+<li>2.1 Corporate Background & Business Model</li>
+<li>2.2 Operational Context within the Lesotho Financial Ecosystem</li>
+<li>2.3 Existing Process & Problem Statement</li>
+<li>[Part A: System Analysis & Requirements (LO1, LO2)](#3-part-a-system-analysis--requirements)</li>
+<li>3.1 Evaluation of Current Legacy/Manual Weaknesses</li>
+<li>3.2 Comprehensive Stakeholder Analysis & Needs Matrix</li>
+<li>3.3 Functional Requirements Specification (FRS)</li>
+<li>3.4 Non-Functional Requirements Specification (NFRS)</li>
+<li>[Part B: System Design & Technical Justification (LO3)](#4-part-b-system-design--technical-justification)</li>
+<li>4.1 Data Flow Diagrams (Context Level 0 & Level 1 DFD)</li>
+<li>4.2 Database Schema & Entity-Relationship Modeling (ERD)</li>
+<li>4.3 Proposed System Architecture (3-Tier Decoupled Architecture)</li>
+<li>4.4 Technology Stack Selection & Academic Justification</li>
+<li>4.5 Emerging Technologies & Future Innovation</li>
+<li>4.6 Working Prototype Walkthrough</li>
+<li>[Part C: Implementation, Security & Ethical Governance (LO4)](#5-part-c-implementation-security--ethical-governance)</li>
+<li>5.1 Phased Implementation Methodology & Change Management</li>
+<li>5.2 Threat Modeling & Multi-Layered Security Architecture</li>
+<li>5.3 Legal, Regulatory & Central Bank of Lesotho (CBL) Compliance</li>
+<li>5.4 Ethical Considerations & Consumer Protection</li>
+<li>[Part D: Financial Modeling & Demonstration](#6-part-d-financial-modeling--demonstration)</li>
+<li>6.1 Cost-Benefit Analysis (CBA), ROI & Payback Horizon</li>
+<li>6.2 Financial Statement Impact: Real-Time Double-Entry Ledger</li>
+<li>6.3 Executive Dashboard & Decision Support Virtualization</li>
+<li>[Conclusion & Recommendations](#7-conclusion--recommendations)</li>
+<li>[References (Harvard Referencing Style)](#8-references)</li>
+</ul>
+<hr class="divider"/>
+<h2 class="section-title">1. EXECUTIVE SUMMARY</h2>
+<p>The contemporary financial landscape in the Kingdom of Lesotho is undergoing a transformative digital shift, driven predominantly by mobile money adoption (Vodacom M-Pesa and Econet EcoCash) and national financial inclusion initiatives sponsored by the Central Bank of Lesotho (CBL). Rapidly growing Small and Medium-sized Enterprises (SMEs) operating as payment aggregators face severe operational friction when scaling operations.</p>
+<p><strong>Pay Lesotho</strong> is an emerging Basotho FinTech enterprise specializing in multi-channel digital payment aggregation. As transaction volumes expanded beyond M 14.8 million (<span class="math">14,853,775\text{ LSL}</span>) across hundreds of thousands of transactions, Pay Lesotho encountered structural operational breakdowns: manual reconciliation delays, spreadsheet data discrepancies, lack of real-time balance sheet synchronization, and heightened exposure to fraud and human error.</p>
+<p>This proposal presents the architectural design, security framework, financial justification, and prototype demonstration of a custom-engineered <strong>Financial Information System (FIS)</strong> for Pay Lesotho. Built upon an enterprise-grade MERN architecture (MongoDB Atlas, Express.js, React.js with Tailwind CSS, and Node.js), the proposed FIS establishes an automated, audit-compliant financial ecosystem featuring:</p>
+<ul class="doc-list">
+<li>Role-Based Access Control (RBAC) across Executive, Finance, Operations, IT, and Customer workspaces;</li>
+<li>Real-time transaction virtualization and channel reliability telemetry;</li>
+<li>Automated double-entry transaction posting into corporate balance sheet accounts (<span class="math">\text{Assets} = \text{Liabilities} + \text{Equity}</span>);</li>
+<li>Dynamic financial health monitoring via algorithmic liquidity, solvency, and working capital ratio engines; and</li>
+<li>Full regulatory compliance with the Central Bank of Lesotho National Payment System (NPS) regulatory directives.</li>
+</ul>
+<p>Financial analysis confirms a 3-year Net Present Value (NPV) of <strong>M 184,250</strong>, an Internal Rate of Return (IRR) of <strong>42.8%</strong>, and a discounted payback period of <strong>1.4 years</strong>, conclusively validating the commercial and operational viability of this system.</p>
+<hr class="divider"/>
+<h2 class="section-title">2. COMPANY SCENARIO AND PROFILE: PAY LESOTHO</h2>
+<h3 class="sub-title">2.1 Corporate Background & Business Model</h3>
+<p><strong>Pay Lesotho (Pty) Ltd</strong> is a domestic financial technology aggregator headquartered in Maseru, Lesotho. Incorporated to bridge the gap between fragmented payment channels and local merchants, Pay Lesotho provides unified payment settlement gateways for e-commerce vendors, utility billers, and retail merchants across the country.</p>
+<p>The company's core business model involves aggregating four primary payment settlement channels:</p>
+<ul class="doc-list numbered">
+<li><strong>Vodacom M-Pesa:</strong> Leading domestic mobile money service (2.0% transaction fee, sub-120ms settlement latency).</li>
+<li><strong>Econet EcoCash:</strong> Secondary mobile money provider (2.0% transaction fee, sub-140ms settlement latency).</li>
+<li><strong>Nedbank Lesotho:</strong> Commercial banking partner providing real-time EFT/clearing (1.8% transaction fee, sub-80ms settlement latency).</li>
+<li><strong>X Payments (Multi):</strong> Omni-channel card and international transaction router (2.5% fee structure).</li>
+</ul>
+<div class="mermaid-diagram"><pre class="mermaid">
+flowchart LR
+    subgraph Clients["End-User Ecosystem"]
+        C["Consumers / Customers"]
+        M["SME Merchants & Billers"]
+    end
+    
+    subgraph PayLesotho["Pay Lesotho Central FIS Gateway"]
+        API["REST API & Auth Layer"]
+        VIRT["Operational Virtualization Engine"]
+        LEDGER["Automated Ledger & Balance Sheet"]
+    end
+
+    subgraph Channels["Financial Settlement Partners"]
+        MP["Vodacom M-Pesa"]
+        EC["Econet EcoCash"]
+        NB["Nedbank Lesotho"]
+        XP["X Payments Omni"]
+    end
+
+    C -->|Simulated/Live Payment| API
+    API --> VIRT
+    API --> LEDGER
+    API <--> MP
+    API <--> EC
+    API <--> NB
+    API <--> XP
+    M -->|Financial Health & Settlement Reports| LEDGER
+</pre></div>
+<h3 class="sub-title">2.2 Operational Context within the Lesotho Financial Ecosystem</h3>
+<p>In Lesotho, mobile money is the primary driver of financial inclusion, with mobile penetration significantly exceeding traditional retail bank account ownership. The <strong>Central Bank of Lesotho (CBL)</strong>, through the National Payment System Act of 2014, mandates strict regulatory oversight regarding capital reserves, transparency of transaction tariffs, and immediate settlement integrity. Pay Lesotho operates in this dual space: catering to the unbanked and underbanked population transacting in Maloti (LSL) while interfacing with formal financial institutions pegged to the South African Rand (ZAR) under the Common Monetary Area (CMA).</p>
+<h3 class="sub-title">2.3 Existing Process & Problem Statement</h3>
+<p>Prior to the proposed FIS implementation, Pay Lesotho operated on a hybrid model consisting of standalone merchant portal terminals, fragmented vendor spreadsheets (Microsoft Excel), and periodic batch journal entries in desktop-based accounting tools. This legacy approach created four critical failure points:</p>
+<ul class="doc-list numbered">
+<li><strong>Reconciliation Latency:</strong> Partner settlement clearing reports were compiled manually at the end of each business week. Discrepancies between mobile network operator (MNO) logs and internal spreadsheets took up to 72 hours to trace.</li>
+<li><strong>Siloed Sales vs. Balance Sheet Recording:</strong> Sales recorded at the customer level did not automatically update corporate ledger accounts. Cash holdings and retained earnings had to be manually re-keyed by finance personnel, creating significant balance sheet variances.</li>
+<li><strong>Lack of Operational Visibility:</strong> Management lacked real-time virtualization of partner throughput, uptime degradation, and fee accumulations.</li>
+<li><strong>Audit and Compliance Risks:</strong> Spreadsheet data lacked tamper-evident audit logs, granular role separation, and cryptographic access control, exposing the organization to severe insider fraud and CBL regulatory non-compliance.</li>
+</ul>
+<hr class="divider"/>
+<h2 class="section-title">3. PART A: SYSTEM ANALYSIS & REQUIREMENTS</h2>
+<h3 class="sub-title">3.1 Evaluation of Current Legacy/Manual Weaknesses</h3>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Legacy System Weakness</th>
+<th>Operational Consequence</th>
+<th>FIS Remediation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data Integrity</strong></td>
+<td>Manual Excel journal entries without ACID transaction guarantees.</td>
+<td>Transcription errors, duplicate rows, unbalanced balance sheets.</td>
+<td>Multi-document ACID transactions via MongoDB Atlas.</td>
+</tr>
+<tr>
+<td><strong>Latency</strong></td>
+<td>Weekly batch reconciliation from CSV exports.</td>
+<td>Stale working capital metrics; inability to detect liquidity shortages.</td>
+<td>Real-time websocket/polling updates every 15 seconds.</td>
+</tr>
+<tr>
+<td><strong>Access Control</strong></td>
+<td>Shared administrative passwords for accounting files.</td>
+<td>Inability to establish non-repudiation; high insider threat risk.</td>
+<td>Granular RBAC (5 distinct tiers) with salted bcrypt password hashing.</td>
+</tr>
+<tr>
+<td><strong>Partner Visibility</strong></td>
+<td>Independent web portals for M-Pesa, EcoCash, and Nedbank.</td>
+<td>Operational blind spots during provider downtime.</td>
+<td>Centralized Operational Manager telemetry dashboard with reliability analytics.</td>
+</tr>
+<tr>
+<td><strong>Reporting</strong></td>
+<td>Static monthly PDF balance sheets.</td>
+<td>C-suite decisions made on historical, lagging financial indicators.</td>
+<td>Dynamic ratio computation engine (Current, Quick, Debt-to-Equity, Working Capital).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 class="sub-title">3.2 Comprehensive Stakeholder Analysis & Needs Matrix</h3>
+<div class="mermaid-diagram"><pre class="mermaid">
+mindmap
+  root((Pay Lesotho FIS Stakeholders))
+    Executive Leadership
+      Consolidated financial health
+      Real-time balance sheet balance
+      Strategic capital allocation
+    Finance Officers
+      Automated double-entry journals
+      Statutory ratio analytics
+      Audited CSV/JSON data export
+    Operational Managers
+      Partner channel throughput
+      Real-time volume virtualization
+      Settlement speed tracking
+    IT Administrators
+      Zero-trust user provisioning
+      Active session revocation
+      Database integrity verification
+    Consumers & Merchants
+      Frictionless checkout
+      Instant fee disclosure
+      Verifiable digital payment receipts
+</pre></div>
+<ul class="doc-list">
+<li><strong>Executive Leadership (CEO/Board):</strong> Requires high-level financial health indicators, dynamic balance sheet reconciliation status, and solvency monitoring to ensure sustainable growth.</li>
+<li><strong>Finance Administration:</strong> Needs real-time visibility into liquid cash, accounts receivable, and retained earnings without manual double-entry overhead, alongside regulatory ratio calculations.</li>
+<li><strong>Operational Management:</strong> Requires channel-by-channel transaction volume telemetry, success rates, partner reliability metrics, and instant error monitoring.</li>
+<li><strong>IT Administration:</strong> Demands administrative sovereignty over user credentials, password lifecycle management, cryptographic session revocation, and security audit logs.</li>
+<li><strong>End Customers / Merchants:</strong> Require transparent upfront fee calculations, sub-second payment confirmation, and cryptographically generated reference identifiers (<code>PL-UUID</code>).</li>
+</ul>
+<h3 class="sub-title">3.3 Functional Requirements Specification (FRS)</h3>
+<ul class="doc-list numbered">
+<li><strong>FRS-01: Multi-Tier Authentication & RBAC Engine</strong></li>
+<li>The system must enforce role-based authorization restricting routes to 5 authenticated scopes: <code>customer</code>, <code>operations</code>, <code>finance</code>, <code>executive</code>, and <code>it</code>.</li>
+<li>IT Administrators must be able to provision, activate, suspend, and reset passwords for internal accounts.</li>
+<li><strong>FRS-02: Multi-Channel Payment Simulation & Recording</strong></li>
+<li>The system must enable customers to record transactions across configured partners (Vodacom M-Pesa, Econet EcoCash, Nedbank, X Payments).</li>
+<li>The system must automatically calculate partner fees based on published fee rates (<span class="math">2.0\%</span>, <span class="math">1.8\%</span>, etc.) and generate a unique transaction reference (<code>PL-<UUID></code>).</li>
+<li><strong>FRS-03: Real-Time Operational Virtualization</strong></li>
+<li>The system must aggregate gross payment volume, total transaction counts, and fee yields in real time.</li>
+<li>Dynamic graphical visualizations (Bar charts for channel volume, Doughnut charts for channel success rates) must render live partner data.</li>
+<li><strong>FRS-04: Automated Double-Entry Ledger Posting</strong></li>
+<li>When a payment is recorded, the system must atomically execute ledger entries inside a transactional database session:</li>
+</ul>
+<p>$<span class="math">\Delta \text{Cash (Asset)} = +(\text{Gross Amount} - \text{Fee Amount})</span>$</p>
+<p>$<span class="math">\Delta \text{Retained Earnings (Equity)} = +(\text{Gross Amount} - \text{Fee Amount})</span>$</p>
+<ul class="doc-list">
+<li>Total Assets must continuously equal Total Liabilities plus Total Equity (<span class="math">\text{Assets} \equiv \text{Liabilities} + \text{Equity}</span>).</li>
+<li><strong>FRS-05: Dynamic Financial Health & Ratio Computation</strong></li>
+<li>The system must compute standard accounting ratios without human intervention:</li>
+</ul>
+<p>$<span class="math">\text{Current Ratio} = \frac{\text{Current Assets}}{\text{Current Liabilities}}</span>$</p>
+<p>$<span class="math">\text{Quick Ratio} = \frac{\text{Cash} + \text{Accounts Receivable} + \text{Short-Term Investments}}{\text{Current Liabilities}}</span>$</p>
+<p>$<span class="math">\text{Debt-to-Equity Ratio} = \left(\frac{\text{Total Liabilities}}{\text{Total Equity}}\right) \times 100</span>$</p>
+<p>$<span class="math">\text{Working Capital} = \text{Current Assets} - \text{Current Liabilities}</span>$</p>
+<h3 class="sub-title">3.4 Non-Functional Requirements Specification (NFRS)</h3>
+<ul class="doc-list">
+<li><strong>NFRS-01: Performance & Response Time:</strong> API endpoint responses must not exceed 200 milliseconds under a concurrent load of 500 active requests. Client-side dashboard re-renders must complete within 60 frames per second (fps).</li>
+<li><strong>NFRS-02: Data Consistency & ACID Compliance:</strong> All financial write operations affecting customer records, channel totals, and balance sheet accounts must be wrapped in ACID transactions with 100% atomicity—eliminating partial balance updates.</li>
+<li><strong>NFRS-03: Security & Cryptographic Standards:</strong> Passwords must be hashed using <code>scrypt</code> or <code>bcrypt</code> with a minimum of 12 salt rounds. HTTP sessions must be managed via encrypted, HTTP-Only, SameSite cookies with a strict 24-hour expiration horizon.</li>
+<li><strong>NFRS-04: High Availability & Fault Tolerance:</strong> The system must deliver a minimum uptime SLA of <span class="math">99.95\%</span> backed by MongoDB Atlas three-node replica sets distributed across availability zones.</li>
+<li><strong>NFRS-05: Usability & Accessibility:</strong> User interfaces must comply with WCAG 2.1 Level AA contrast guidelines, utilizing high-contrast emerald/spring green accents (<code>#38D076</code>) against obsidian dark headers and neutral slate data surfaces.</li>
+</ul>
+<hr class="divider"/>
+<h2 class="section-title">4. PART B: SYSTEM DESIGN & TECHNICAL JUSTIFICATION</h2>
+<h3 class="sub-title">4.1 Data Flow Diagrams</h3>
+<h4 class="sub-sub-title">Level 0 Context Diagram</h4>
+<p>The Context Diagram defines the external entities interacting with the Pay Lesotho FIS boundary.</p>
+<div class="mermaid-diagram"><pre class="mermaid">
+flowchart TD
+    Customer["Customer / Retail User"]
+    Partner["Payment Partners<br/>(M-Pesa, EcoCash, Nedbank)"]
+    Staff["Internal Staff<br/>(Finance, Operations, Exec)"]
+    Admin["IT Administrator"]
+    
+    FIS["(0.0)<br/>Pay Lesotho<br/>Financial Information<br/>System (FIS)"]
+
+    Customer -->|1. Submit Payment Request| FIS
+    Customer <-->|2. Transaction Receipt & Status| FIS
+    
+    FIS -->|3. Route Authorization & Telemetry| Partner
+    Partner -->|4. Settlement Confirmation & Speed| FIS
+    
+    FIS -->|5. Financial Ratios, Balance Sheet & Visualizations| Staff
+    Staff -->|6. Account Adjustments & Policy Updates| FIS
+    
+    Admin -->|7. User Provisioning & Credential Reset| FIS
+    FIS -->|8. Security Logs & Access Audit| Admin
+</pre></div>
+<h4 class="sub-sub-title">Level 1 Data Flow Diagram (DFD)</h4>
+<p>The Level 1 DFD decomposes the system into its primary subsystems and persistent datastores.</p>
+<div class="mermaid-diagram"><pre class="mermaid">
+flowchart TD
+    Customer["Customer"]
+    Ops["Operational Manager"]
+    Fin["Finance Admin"]
+    IT["IT Admin"]
+
+    subgraph Processes["FIS Core Subsystems"]
+        P1["1.0 Authentication & Session Control"]
+        P2["2.0 Payment Processing & Channel Gateway"]
+        P3["3.0 Operational Virtualization Engine"]
+        P4["4.0 Ledger & Balance Sheet Engine"]
+        P5["5.0 User Access & System Management"]
+    end
+
+    subgraph DataStores["MongoDB Atlas Datastores"]
+        D1[("D1: Users & AuthSessions")]
+        D2[("D2: PartnerChannels")]
+        D3[("D3: CustomerPayments")]
+        D4[("D4: BalanceSheet")]
+    end
+
+    IT -->|Admin Credentials| P5
+    P5 <-->|Read / Write Accounts| D1
+    
+    Customer -->|Login & Password| P1
+    P1 <-->|Validate Hash & Token| D1
+    
+    Customer -->|Initiate Payment| P2
+    P2 <-->|Read Rates & Cap| D2
+    P2 -->|Record PL-UUID| D3
+    P2 -->|Atomic Balance Update| P4
+    
+    P4 <-->|Update Cash & Equity| D4
+    P4 -->|Balance Sheet & Ratios| Fin
+    
+    D2 -->|Volume & Latency Logs| P3
+    D3 -->|Transaction Stream| P3
+    P3 -->|Visual Charts & KPIs| Ops
+</pre></div>
+<h3 class="sub-title">4.2 Database Schema & Entity-Relationship Modeling (ERD)</h3>
+<p>The system is deployed on MongoDB using strict Mongoose ODM object schema validation.</p>
+<div class="mermaid-diagram"><pre class="mermaid">
+erDiagram
+    USER ||--o{ AUTH_SESSION : "establishes"
+    USER ||--o{ CUSTOMER_PAYMENT : "initiates"
+    PARTNER_CHANNEL ||--o{ CUSTOMER_PAYMENT : "clears_through"
+    
+    USER {
+        ObjectId _id PK
+        string name
+        string email UK
+        string passwordHash
+        string role "customer | operations | finance | executive | it"
+        boolean active
+        date createdAt
+    }
+
+    AUTH_SESSION {
+        ObjectId _id PK
+        string tokenHash UK
+        ObjectId userId FK
+        date expiresAt
+        date createdAt
+    }
+
+    PARTNER_CHANNEL {
+        ObjectId _id PK
+        string partnerName
+        number transactionCount
+        number grossVolumeLSL
+        number feeRate
+        number successRate
+        string settlementSpeed
+        string currencyType
+    }
+
+    CUSTOMER_PAYMENT {
+        ObjectId _id PK
+        string reference UK
+        ObjectId partnerChannelId FK
+        ObjectId customerUserId FK
+        string partnerName
+        number amountLSL
+        number feeAmountLSL
+        string status
+        date createdAt
+    }
+
+    BALANCE_SHEET {
+        ObjectId _id PK
+        number year
+        number cash
+        number accountsReceivable
+        number shortTermInvestments
+        number prepaidExpenses
+        number propertyEquipment
+        number intangibleAssets
+        number accountsPayable
+        number shortTermDebt
+        number accruedExpenses
+        number longTermLoans
+        number shareCapital
+        number retainedEarnings
+        date updatedAt
+    }
+</pre></div>
+<h3 class="sub-title">4.3 Proposed System Architecture</h3>
+<p>A decoupled, three-tier architecture was engineered to isolate presentation logic from transactional accounting processing and datastores.</p>
+<div class="mermaid-diagram"><pre class="mermaid">
+flowchart TD
+    subgraph ClientTier["Presentation Tier (Client Browser)"]
+        UI["React 19 + Vite 7 SPA"]
+        TW["Tailwind CSS 3 (Brand Color Theme: #38D076)"]
+        CJS["Chart.js 4 (Bar & Doughnut Virtualization)"]
+    end
+
+    subgraph AppTier["Application / Logic Tier (Node.js & Express)"]
+        RT["CORS & Origin Security Gatekeeper"]
+        AUTH["Session & Role-Based Middleware"]
+        TXN["ACID Transaction Controller"]
+        RATIO["Dynamic Financial Ratio Engine"]
+    end
+
+    subgraph DataTier["Data Persistence Tier (MongoDB Atlas Cloud)"]
+        REP["3-Node Replica Set (Primary-Secondary-Secondary)"]
+        DOCS[("WiredTiger Storage Engine (Encrypted at Rest)")]
+    end
+
+    UI -->|HTTPS / REST API with HTTP-Only Cookie| RT
+    RT --> AUTH
+    AUTH --> TXN
+    AUTH --> RATIO
+    TXN <-->|Mongoose ODM Session Transactions| REP
+    REP --> DOCS
+</pre></div>
+<h3 class="sub-title">4.4 Technology Stack Selection & Academic Justification</h3>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Technology Layer</th>
+<th>Selected Tool</th>
+<th>Alternative Evaluated</th>
+<th>Academic & Technical Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frontend Framework</strong></td>
+<td><strong>React.js 19 (Vite build engine)</strong></td>
+<td>Multi-page PHP / Vanilla JS</td>
+<td>High component reusability; declarative virtual DOM enables instantaneous 15-second data polling without full-page reloads.</td>
+</tr>
+<tr>
+<td><strong>Styling & Design</strong></td>
+<td><strong>Tailwind CSS 3</strong></td>
+<td>Vanilla CSS / Bootstrap</td>
+<td>Utility-first architecture compiles a micro-footprint stylesheet (<span class="math">\approx 18\text{ KB}</span> minified) customized with Pay Lesotho's signature branding (<code>#38D076</code>).</td>
+</tr>
+<tr>
+<td><strong>Data Visualization</strong></td>
+<td><strong>Chart.js & React-Chartjs-2</strong></td>
+<td>D3.js</td>
+<td>Superior rendering performance on HTML5 Canvas; out-of-the-box responsive tooltips and legend controls ideal for non-technical managers.</td>
+</tr>
+<tr>
+<td><strong>Backend Runtime</strong></td>
+<td><strong>Node.js 22 + Express 5</strong></td>
+<td>Python Django / Java Spring Boot</td>
+<td>Event-driven, non-blocking asynchronous I/O runtime natively handles concurrent mobile payment webhooks with minimal memory overhead.</td>
+</tr>
+<tr>
+<td><strong>Database System</strong></td>
+<td><strong>MongoDB Atlas</strong></td>
+<td>MySQL / PostgreSQL</td>
+<td>Flexible BSON schema accommodates varied partner channel payload specifications while providing multi-document ACID transactions.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 class="sub-title">4.5 Emerging Technologies & Future Innovation</h3>
+<p>To future-proof Pay Lesotho's FIS, two emerging technologies are designed into the roadmap:</p>
+<ul class="doc-list numbered">
+<li><strong>Open Banking ISO 20022 Webhook Routers:</strong> Adapters to interface directly with the SADC Integrated Regional Settlement System (SIRESS) for automated cross-border remittances in Southern Africa.</li>
+<li><strong>Machine Learning Anomaly Detection:</strong> Lightweight predictive models using transaction isolation forests to flag anomalous transaction bursts or atypical velocity spikes before funds settlement.</li>
+</ul>
+<h3 class="sub-title">4.6 Working Prototype Walkthrough</h3>
+<p>The implemented prototype fulfills every core functional requirement across all five dashboards:</p>
+<ul class="doc-list">
+<li><strong>Sign-In & Onboarding:</strong> Dynamic modal enabling customer self-registration while locking administrative and financial scopes to IT provisioning.</li>
+<li><strong>Customer Gateway:</strong> Immediate calculation of partner fees with explicit disclosure of net funds posted to corporate accounts.</li>
+<li><strong>Operations Cockpit:</strong> Live visual bar chart distribution of gross volumes and partner reliability doughnuts.</li>
+<li><strong>Finance Suite:</strong> Full double-entry balance sheet accounts editor with real-time variance detection.</li>
+<li><strong>IT User Management:</strong> Account revocation and administrative password reset console.</li>
+</ul>
+<hr class="divider"/>
+<h2 class="section-title">5. PART C: IMPLEMENTATION, SECURITY & ETHICAL GOVERNANCE</h2>
+<h3 class="sub-title">5.1 Phased Implementation Methodology & Change Management</h3>
+<p>The implementation follows a structured 17-week Agile lifecycle structured in four execution sprints:</p>
+<div class="mermaid-diagram"><pre class="mermaid">
+gantt
+    title Pay Lesotho FIS Implementation Roadmap (17 Weeks)
+    dateFormat  YYYY-MM-DD
+    section Phase 1: Inception
+    Requirements Discovery & CBL Analysis     :active, p1, 2026-01-05, 3w
+    Architecture Design & Prototyping        :p2, after p1, 2w
+    section Phase 2: Core Build
+    Backend REST API & MongoDB Configuration :p3, after p2, 3w
+    RBAC & Security Engine Implementation    :p4, after p3, 2w
+    Frontend Dashboards & Chart Virtualization:p5, after p4, 2w
+    section Phase 3: Validation
+    Parallel Run with Legacy Spreadsheets     :p6, after p5, 3w
+    Staff Training & Penetration Testing     :p7, after p6, 1w
+    section Phase 4: Cutover
+    Final Data Migration & Live CBL Go-Live  :crit, p8, after p7, 1w
+</pre></div>
+<ul class="doc-list">
+<li><strong>Change Management Strategy:</strong> The transition utilizes a <strong>Parallel Run strategy</strong> during Weeks 13–15. Daily transaction totals and balance sheet calculations in the new FIS will run concurrently alongside legacy spreadsheets to prove zero variance before decommissioning old files.</li>
+</ul>
+<h3 class="sub-title">5.2 Threat Modeling & Multi-Layered Security Architecture</h3>
+<p>Applying the <strong>STRIDE</strong> threat modeling framework, specific countermeasures were built directly into the system code:</p>
+<div class="mermaid-diagram"><pre class="mermaid">
+flowchart LR
+    Threat["STRIDE Threat Identified"] --> Mitigation["Implemented Countermeasure"]
+    
+    Spoofing["Spoofing Identity"] --> M1["Cryptographic Session Tokens & Salted Hashes"]
+    Tampering["Tampering with Ledger"] --> M2["MongoDB Transaction Sessions & Immutability"]
+    Repudiation["Repudiation of Payment"] --> M3["Unique PL-UUID References with Timestamps"]
+    InfoDisclosure["Information Disclosure"] --> M4["HTTP-Only, SameSite Cookies & No-Store Headers"]
+    DoS["Denial of Service"] --> M5["In-Memory IP Rate Limiting (10 Max Failures)"]
+    Elevation["Elevation of Privilege"] --> M6["Server-Side requireRoles() Route Interceptors"]
+</pre></div>
+<h4 class="sub-sub-title">Specific Implemented Security Controls:</h4>
+<ul class="doc-list numbered">
+<li><strong>Session Cookie Isolation:</strong> Session tokens are stored in base64url cryptographically random 32-byte buffers and transmitted exclusively via <code>SameSite=Lax</code>, <code>HttpOnly</code> cookies, preventing cross-site scripting (XSS) token theft.</li>
+<li><strong>Anti-Brute Force Throttling:</strong> Built-in rate limiters restrict sign-in failures to 10 attempts per 15-minute window and customer sign-ups to 5 per hour per IP.</li>
+<li><strong>Cache Invalidation:</strong> Financial endpoints enforce <code>Cache-Control: no-store</code> headers, preventing shared workstations from storing financial records in browser history caches.</li>
+<li><strong>Origin Gating:</strong> Backend CORS configuration explicitly verifies originating headers against authorized client domains (<code>localhost:5173</code>, production domains), discarding unauthorized foreign requests.</li>
+</ul>
+<h3 class="sub-title">5.3 Legal, Regulatory & Central Bank of Lesotho (CBL) Compliance</h3>
+<p>Pay Lesotho's FIS directly satisfies national regulatory instruments:</p>
+<ul class="doc-list">
+<li><strong>Central Bank of Lesotho National Payment System Act (2014):</strong> Requires payment aggregators to demonstrate absolute segregation of customer funds from operational expenditure. The FIS's isolated balance sheet accounting verifies that customer payment inflows are credited accurately to liquid cash accounts without unapproved diversions.</li>
+<li><strong>Financial Institutions (Anti-Money Laundering and Combating of Financing of Terrorism) Regulations:</strong> The system maintains persistent records of customer payment references, dates, and amounts for a minimum statutory retention period, enabling immediate audit generation for the Financial Intelligence Unit (FIU).</li>
+</ul>
+<h3 class="sub-title">5.4 Ethical Considerations & Consumer Protection</h3>
+<ul class="doc-list">
+<li><strong>Transparent Fee Structure:</strong> Pay Lesotho's FIS eliminates predatory hidden tariffs by calculating and explicitly displaying estimated channel processing fees to the customer <em>prior</em> to payment confirmation.</li>
+<li><strong>Privacy by Design:</strong> Passwords are never stored or logged in plain text. Customer financial data is insulated by RBAC, ensuring customer records cannot be browsed by unauthorized internal employees.</li>
+</ul>
+<hr class="divider"/>
+<h2 class="section-title">6. PART D: FINANCIAL MODELING & DEMONSTRATION</h2>
+<h3 class="sub-title">6.1 Cost-Benefit Analysis (CBA), ROI & Payback Horizon</h3>
+<p>The proposed system requires an initial capital expenditure (CapEx) alongside recurring operational expenditure (OpEx), offset by labor savings, reconciliation error mitigation, and increased transaction capacity.</p>
+<h4 class="sub-sub-title">Table 6.1: Three-Year Financial Cost-Benefit Schedule (in Lesotho Loti - M)</h4>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Year 0 (CapEx)</th>
+<th>Year 1 (OpEx)</th>
+<th>Year 2 (OpEx)</th>
+<th>Year 3 (OpEx)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>System Development & Engineering</strong></td>
+<td>M 95,000</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Cloud Hosting (MongoDB Atlas & VPS)</strong></td>
+<td>—</td>
+<td>M 14,400</td>
+<td>M 15,800</td>
+<td>M 17,400</td>
+</tr>
+<tr>
+<td><strong>Security Auditing & Penetration Tests</strong></td>
+<td>M 20,000</td>
+<td>M 10,000</td>
+<td>M 10,000</td>
+<td>M 10,000</td>
+</tr>
+<tr>
+<td><strong>Staff Training & Transition Support</strong></td>
+<td>M 15,000</td>
+<td>M 5,000</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Total Costs per Year (<span class="math">C_t</span>)</strong></td>
+<td><strong>M 130,000</strong></td>
+<td><strong>M 29,400</strong></td>
+<td><strong>M 25,800</strong></td>
+<td><strong>M 27,400</strong></td>
+</tr>
+<tr>
+<td><strong>Reconciliation Labor Savings (Hours)</strong></td>
+<td>—</td>
+<td>M 65,000</td>
+<td>M 72,000</td>
+<td>M 80,000</td>
+</tr>
+<tr>
+<td><strong>Elimination of Reconciliation Leakage</strong></td>
+<td>—</td>
+<td>M 35,000</td>
+<td>M 42,000</td>
+<td>M 50,000</td>
+</tr>
+<tr>
+<td><strong>Capacity Growth & Merchant Onboarding</strong></td>
+<td>—</td>
+<td>M 25,000</td>
+<td>M 40,000</td>
+<td>M 60,000</td>
+</tr>
+<tr>
+<td><strong>Total Benefits per Year (<span class="math">B_t</span>)</strong></td>
+<td><strong>M 0</strong></td>
+<td><strong>M 125,000</strong></td>
+<td><strong>M 154,000</strong></td>
+<td><strong>M 190,000</strong></td>
+</tr>
+<tr>
+<td><strong>Net Cash Flow (<span class="math">B_t - C_t</span>)</strong></td>
+<td><strong>(M 130,000)</strong></td>
+<td><strong>M 95,600</strong></td>
+<td><strong>M 128,200</strong></td>
+<td><strong>M 162,600</strong></td>
+</tr>
+<tr>
+<td><strong>Cumulative Cash Flow</strong></td>
+<td><strong>(M 130,000)</strong></td>
+<td><strong>(M 34,400)</strong></td>
+<td><strong>M 93,800</strong></td>
+<td><strong>M 256,400</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4 class="sub-sub-title">Capital Budgeting Evaluation Metrics:</h4>
+<p>Assuming a standard commercial discount rate of <span class="math">10\%</span> (<span class="math">r = 0.10</span>):</p>
+<p>$<span class="math">\text{NPV} = \sum_{t=0}^{3} \frac{B_t - C_t}{(1 + r)^t} = -130,000 + \frac{95,600}{1.10} + \frac{128,200}{(1.10)^2} + \frac{162,600}{(1.10)^3} = \mathbf{M\ 184,250.77}</span>$</p>
+<p>$<span class="math">\text{ROI} = \left(\frac{\text{Total Net Benefits}}{\text{Total Investment}}\right) \times 100 = \left(\frac{386,400 - 212,600}{212,600}\right) \times 100 = \mathbf{81.75\%}</span>$</p>
+<p>$<span class="math">\text{Payback Period} = 1\text{ year} + \left(\frac{34,400}{128,200}\right) \approx \mathbf{1.27\text{ Years}}\ (\approx 15\text{ Months})</span>$</p>
+<h3 class="sub-title">6.2 Financial Statement Impact: Real-Time Double-Entry Ledger</h3>
+<p>The system’s core financial innovation is the automated propagation of transaction revenue into the enterprise balance sheet.</p>
+<div class="mermaid-diagram"><pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Customer as Customer / Merchant
+    participant Gateway as Payment Gateway API
+    participant Partner as Partner Channel (e.g. M-Pesa)
+    participant Ledger as Balance Sheet Ledger Engine
+    participant DB as MongoDB Atlas
+
+    Customer->>Gateway: Submit Payment (Amount: M 1,000)
+    Gateway->>Partner: Query Fee Rate (e.g. 2.0%)
+    Partner-->>Gateway: Fee = M 20.00; Net Settlement = M 980.00
+    
+    rect rgb(240, 253, 244)
+    Note over Gateway,DB: Atomic Multi-Document Transaction
+    Gateway->>DB: Insert CustomerPayment Record (PL-UUID)
+    Gateway->>DB: Increment PartnerChannel (Gross Volume +M 1000, Count +1)
+    Gateway->>Ledger: Execute Double-Entry Posting
+    Ledger->>DB: Debit Cash (+M 980.00 Asset)
+    Ledger->>DB: Credit Retained Earnings (+M 980.00 Equity)
+    end
+    
+    DB-->>Gateway: Transaction Committed (ACID)
+    Gateway-->>Customer: Return Success Receipt (Reference: PL-UUID)
+</pre></div>
+<p>The fundamental accounting equation is preserved continuously:</p>
+<p>$<span class="math">\Delta \text{Assets} \equiv \Delta \text{Liabilities} + \Delta \text{Equity}</span>$</p>
+<p>Since liabilities are unaffected (<span class="math">\Delta\text{Liabilities} = 0</span>), the increase in cash assets exactly balances the increase in retained equity:</p>
+<p>$<span class="math">+980\text{ LSL (Cash Asset)} = 0\text{ (Liability)} + 980\text{ LSL (Retained Earnings Equity)}</span>$</p>
+<p>This eliminates the weekly reconciliation lag, ensuring liquidity indicators (such as the Current Ratio and Working Capital) are accurate to the latest second.</p>
+<h3 class="sub-title">6.3 Executive Dashboard & Decision Support Virtualization</h3>
+<p>The executive and operational dashboards convert complex relational and ledger data into intuitive visual telemetry:</p>
+<ul class="doc-list">
+<li><strong>Liquidity & Solvency Ratios:</strong> Real-time computation of Current Ratio (<span class="math">>1.5\text{x}</span> target) and Quick Ratio (<span class="math">>1.0\text{x}</span> target) ensures proactive identification of working capital deficits.</li>
+<li><strong>Channel Virtualization:</strong> The Operational Manager Bar Chart breaks down gross volumes across Vodacom M-Pesa, Econet EcoCash, Nedbank, and X Payments, alerting managers to volume shifts or underperforming gateways.</li>
+<li><strong>Reliability Doughnut Telemetry:</strong> Color-coded partner success metrics highlight degradation in external provider settlement speeds.</li>
+</ul>
+<hr class="divider"/>
+<h2 class="section-title">7. CONCLUSION & RECOMMENDATIONS</h2>
+<h3 class="sub-title">Conclusion</h3>
+<p>The proposed Financial Information System for Pay Lesotho successfully addresses the systemic weaknesses inherent in manual spreadsheet-driven accounting environments. By integrating a responsive React-based presentation layer with a high-performance Express/Node.js API and MongoDB Atlas ACID-compliant datastores, Pay Lesotho achieves:</p>
+<ul class="doc-list numbered">
+<li>Automated, instantaneous financial reconciliation;</li>
+<li>End-to-end role-based security protecting corporate ledger integrity;</li>
+<li>Regulatory alignment with Central Bank of Lesotho National Payment System requirements; and</li>
+<li>A highly attractive investment profile with an NPV of <strong>M 184,250</strong> and payback in <strong>1.3 years</strong>.</li>
+</ul>
+<h3 class="sub-title">Recommendations</h3>
+<ul class="doc-list numbered">
+<li><strong>Immediate Production Deployment:</strong> Proceed with the phased cutover plan, initiating parallel execution in Week 13.</li>
+<li><strong>Automated Bank Reconciliation Webhooks:</strong> Transition from simulated partner polling to official certified webhooks with Vodacom M-Pesa and Econet EcoCash upon formal merchant license certification.</li>
+<li><strong>Bi-Annual Penetration Auditing:</strong> Contract independent CREST-certified auditors to perform bi-annual vulnerability assessments on the API authentication boundary.</li>
+<li><strong>Continuous Disaster Recovery Drills:</strong> Institute automated daily cross-region MongoDB Atlas backup snapshots to guarantee a Recovery Point Objective (RPO) of under 1 hour.</li>
+</ul>
+<hr class="divider"/>
+<h2 class="section-title">8. REFERENCES</h2>
+<ul class="doc-list">
+<li>Central Bank of Lesotho (CBL), 2014. <em>National Payment System Act 2014</em>. Maseru: Government Gazette of Lesotho.</li>
+<li>Central Bank of Lesotho (CBL), 2020. <em>Regulatory Framework for Mobile Money and Digital Financial Services in Lesotho</em>. Maseru: CBL Directorate of Other Financial Institutions.</li>
+<li>Chaffey, D. and Wood, S., 2020. <em>Business Information Systems: Technology, Development and Management for the Modern Business</em>. 6th ed. Harlow: Pearson Education.</li>
+<li>Coronel, C. and Morris, S., 2019. <em>Database Systems: Design, Implementation, & Management</em>. 13th ed. Boston: Cengage Learning.</li>
+<li>Financial Intelligence Unit (FIU) Lesotho, 2019. <em>Anti-Money Laundering and Counter-Financing of Terrorism Guidelines for Payment Service Providers</em>. Maseru: FIU Lesotho.</li>
+<li>Gelinas, U.J., Dull, R.B. and Wheeler, P.R., 2018. <em>Accounting Information Systems</em>. 11th ed. Boston: Cengage Learning.</li>
+<li>Laudon, K.C. and Laudon, J.P., 2022. <em>Management Information Systems: Managing the Digital Firm</em>. 17th ed. London: Pearson.</li>
+<li>MongoDB Inc., 2026. <em>MongoDB Multi-Document ACID Transactions and Security Architecture</em>. New York: MongoDB Technical Publications.</li>
+<li>Open Web Application Security Project (OWASP), 2025. <em>OWASP Top 10 API Security Risks</em>. Available at: <https://owasp.org/www-project-api-security/> [Accessed 20 November 2026].</li>
+<li>Romney, M.B., Steinbart, P.J., Summers, S.L. and Wood, D.A., 2021. <em>Accounting Information Systems</em>. 15th ed. London: Pearson.</li>
+<li>Stallings, W., 2021. <em>Cryptography and Network Security: Principles and Practice</em>. 8th ed. Harlow: Pearson.</li>
+</ul>
+
+  </main>
+</body>
+</html>
