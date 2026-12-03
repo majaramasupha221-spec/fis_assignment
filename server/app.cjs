@@ -779,7 +779,7 @@ async function handler(req, res) {
             await connectionPromise;
         }
     } catch (error) {
-     console.error('Database connection failed:', error.name);
+     console.error('Database connection failed:', error.name, error.message);
         res.statusCode = 503;
         res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify({ error: 'Database unavailable. Check server configuration.' }));
@@ -788,3 +788,4 @@ async function handler(req, res) {
     return app(req, res);
 }
 module.exports = handler;
+
